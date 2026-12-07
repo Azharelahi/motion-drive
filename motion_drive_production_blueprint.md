@@ -177,6 +177,10 @@ motion-drive/
 
   * *Check:* Verify warning card appears for missing, expired, invalid, and `<= 90`-day licence expiries.
 
+* **Step 6.4 — Driver-Completed Personal Information Handoff:** On the Driver Register, let the admin download a standalone HTML form for a new driver without selecting or first creating a driver record. The form contains personal/contact/licence fields; the driver completes it offline and downloads a `driver-information.json` return file. The admin uploads that file, reviews the values, then explicitly confirms to create the new driver record. Keep rental status, notes, and contract/business settings admin-controlled. Validate the form format/version, required name/mobile, and field values before saving; never silently apply uploaded data.
+
+  * *Check:* Download a new driver form without selecting an existing driver, complete it offline, upload its JSON return file, confirm the review shows the entered values, save and verify a new register entry appears, and verify invalid files do not create a record.
+
 ### Stage 7: Documents & PDF.js "Read & Update"
 
 * **Step 7.1 — Multi-File Upload & Document Actions API:** Build `POST /api/documents` (multiple files up to **25 MB** each, optional expiry date, exact **Driver** and **Vehicle** document types), `GET /api/documents/[id]/file` (`View` in new tab + `Download`), `PATCH /api/documents/[id]` (`Edit Expiry`), and `DELETE /api/documents/[id]`.

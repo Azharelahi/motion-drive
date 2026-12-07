@@ -7,6 +7,7 @@ import GlobalErrorBanner, {
   type GlobalAlert,
 } from "@/components/GlobalErrorBanner";
 import { formatDateAU } from "@/lib/format";
+import DriverInfoHandoff from "@/components/DriverInfoHandoff";
 
 interface ActiveContract {
   id: string;
@@ -233,6 +234,8 @@ export default function DriversPage() {
           setPendingDelete(null);
         }}
       />
+
+      <DriverInfoHandoff onSaved={loadDrivers} />
 
       <form className="register-form" onSubmit={saveDriver}>
         <h2>{editingId ? "Edit driver" : "Add driver"}</h2>
